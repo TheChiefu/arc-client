@@ -1,0 +1,4 @@
+[workspace]
+resolver = "3"
+members = ["core", "gui"]
+default-members = ["gui"]
