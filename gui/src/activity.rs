@@ -3,14 +3,13 @@
 use slint::ComponentHandle;
 
 use client::errors::Error;
-use crate::gui;
-use crate::gui::subscriptions::{Subscribe, SubscribeWith};
-use crate::gui::window::{App, Status};
+use crate::subscriptions::{Subscribe, SubscribeWith};
+use crate::window::{App, Status};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     ctx.working.subscribe_window(app, show_busy);
     ctx.done.subscribe_window(app, hide_busy);
     ctx.error.subscribe_window(app, hide_busy_after_error);

@@ -1,4 +1,19 @@
+export enum ErrorKind {
+    none,
+    not-signed-in,
+    invalid-server-url,
+    unsupported-scheme,
+    request,
+    server,
+    storage,
+}
+
+export struct ErrorInfo {
+    kind: ErrorKind,
+    detail: string,
+}
+
 export global Status {
     in property <bool> busy;
-    in-out property <string> error;
+    in-out property <ErrorInfo> error;
 }

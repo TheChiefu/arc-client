@@ -5,8 +5,8 @@ use std::cell::RefCell;
 use slint::{ComponentHandle, ModelRc, VecModel};
 
 use client::logs::{Entry, Level, LOGS};
-use crate::gui::subscriptions::SubscribeWith;
-use crate::gui::window::{App, Debugger, LogLevel, LogRow};
+use crate::subscriptions::SubscribeWith;
+use crate::window::{App, Debugger, LogLevel, LogRow};
 
 const TIME_FORMAT: &str = "%H:%M:%S%.f";
 

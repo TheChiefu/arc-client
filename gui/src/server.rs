@@ -4,14 +4,13 @@ use slint::{ComponentHandle, SharedString};
 use types::bytesize::ByteSize;
 use types::routes::server::ServerInfo;
 
-use crate::gui;
-use crate::gui::subscriptions::SubscribeWith;
-use crate::gui::window::{App, Server};
+use crate::subscriptions::SubscribeWith;
+use crate::window::{App, Server};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     ctx.server.changed.subscribe_window(app, refresh);
     ctx.socket.connection_changed.subscribe_window(app, show_connected);
 }

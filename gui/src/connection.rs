@@ -4,14 +4,13 @@ use std::time::Duration;
 
 use slint::ComponentHandle;
 
-use crate::gui;
-use crate::gui::subscriptions::SubscribeWith;
-use crate::gui::window::{App, Connection};
+use crate::subscriptions::SubscribeWith;
+use crate::window::{App, Connection};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     ctx.socket.reconnecting.subscribe_window(app, show_reconnecting);
     ctx.socket.connection_changed.subscribe_window(app, hide_reconnecting);
 }

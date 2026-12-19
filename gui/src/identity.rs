@@ -3,14 +3,13 @@
 use slint::{ComponentHandle, SharedString};
 use types::users::UserProfile;
 
-use crate::gui;
-use crate::gui::subscriptions::SubscribeWith;
-use crate::gui::window::{App, Profile};
+use crate::subscriptions::SubscribeWith;
+use crate::window::{App, Profile};
 
 // PUBLIC METHODS //
 
 pub fn subscribe(app: &App) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     ctx.profile.changed.subscribe_window(app, refresh);
 }
 

@@ -4,13 +4,12 @@ use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use client::accounts;
 use client::auth;
-use crate::gui;
-use crate::gui::subscriptions::Subscribe;
-use crate::gui::window::{App, Entry, RemoveAccountConfirm, Session, SignOutConfirm};
+use crate::subscriptions::Subscribe;
+use crate::window::{App, Entry, RemoveAccountConfirm, Session, SignOutConfirm};
 
 /// Restore the session
 pub fn connect(app: &App) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     auth::restore(ctx);
 
     ctx.session.signed_in.subscribe_window(app, show_signed_in);
@@ -36,7 +35,7 @@ fn sign_in(
     password: SharedString,
     server: SharedString
 ) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     tokio::spawn(auth::sign_in(
         ctx,
         username.to_string(),
@@ -53,7 +52,7 @@ fn register(
     code: SharedString,
     server: SharedString
 ) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     tokio::spawn(auth::register(
         ctx,
         username.to_string(),
@@ -65,7 +64,7 @@ fn register(
 }
 
 fn switch_account() {
-    let ctx = gui::context();
+    let ctx = crate::context();
     auth::switch_account(ctx);
 }
 
@@ -76,7 +75,7 @@ fn sign_out() {
     };
 
     let sign_out_account = || {
-        tokio::spawn(auth::sign_out(gui::context()));
+        tokio::spawn(auth::sign_out(crate::context()));
     };
     dialog.on_yes_clicked(sign_out_account);
     let _ = dialog.show();
@@ -97,7 +96,7 @@ fn accounts() -> ModelRc<Entry> {
 }
 
 fn select(key: SharedString) {
-    let ctx = gui::context();
+    let ctx = crate::context();
     auth::select(ctx, &key);
 }
 
@@ -108,7 +107,7 @@ fn remove(key: SharedString) {
     };
 
     let remove_account = move || {
-        auth::remove(gui::context(), &key);
+        auth::remove(crate::context(), &key);
     };
     dialog.on_yes_clicked(remove_account);
     let _ = dialog.show();

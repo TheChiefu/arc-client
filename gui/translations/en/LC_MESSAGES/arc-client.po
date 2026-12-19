@@ -81,8 +81,8 @@ msgid "button-no"
 msgstr "No"
 
 # Alerts
-msgid "alert-error"
-msgstr "Error"
+msgid "alert-error {}"
+msgstr "Error: {}"
 
 msgid "alert-reconnecting {}"
 msgstr "Disconnected. Reconnecting in {}s"
@@ -95,11 +95,11 @@ msgstr "s"
 msgid "error-not-signed-in"
 msgstr "Not signed in"
 
-msgid "error-invalid-server-url"
-msgstr "Invalid server URL"
+msgid "error-invalid-server-url {}"
+msgstr "Invalid server URL: {}"
 
-msgid "error-unsupported-scheme"
-msgstr "Unsupported URL scheme"
+msgid "error-unsupported-scheme {}"
+msgstr "Unsupported URL scheme: {}"
 
 # Dialogs
 msgid "dialog-sign-out-title"

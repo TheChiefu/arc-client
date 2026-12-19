@@ -81,8 +81,8 @@ msgid "button-no"
 msgstr "いいえ"
 
 # Alerts
-msgid "alert-error"
-msgstr "エラー"
+msgid "alert-error {}"
+msgstr "エラー: {}"
 
 msgid "alert-reconnecting {}"
 msgstr "切断されました。再接続まで{}秒"
@@ -95,11 +95,11 @@ msgstr "秒"
 msgid "error-not-signed-in"
 msgstr "サインインしていません"
 
-msgid "error-invalid-server-url"
-msgstr "無効なサーバーURL"
+msgid "error-invalid-server-url {}"
+msgstr "無効なサーバーURL: {}"
 
-msgid "error-unsupported-scheme"
-msgstr "サポートされていないURLスキーム"
+msgid "error-unsupported-scheme {}"
+msgstr "サポートされていないURLスキーム: {}"
 
 # Dialogs
 msgid "dialog-sign-out-title"
